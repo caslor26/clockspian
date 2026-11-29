@@ -952,6 +952,21 @@ body.panel-open .news{ opacity:0; pointer-events:none; }
 body.moved #news{ display:none; }
 /* the moved dialog's way out is a link, dressed as the other dialogs' button */
 a.about-close{ display:block; text-align:center; text-decoration:none; box-sizing:border-box; }
+.moved-later{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:6px;
+  font-family:inherit;
+  font-size:12.5px;
+  letter-spacing:0.06em;
+  color:var(--fg-dim);
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+.moved-later:hover{ color:var(--fg); }
+.moved-later:focus-visible{ outline:1px solid var(--fg-dim); outline-offset:2px; border-radius:4px; }
 
 /* one block per release in the dialog, newest first, under a version-and-date line */
 .release-version{

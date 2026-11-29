@@ -13,7 +13,7 @@ import { initApp } from './app.js';
 import { initFit } from './fit.js';
 import { initZen } from './zen.js';
 import { initWarp } from './warp.js';
-import { initMoved } from './moved.js';
+import { initMoved, openMoved } from './moved.js';
 
 const firstVisit = isFirstVisit();
 
@@ -31,14 +31,17 @@ initWeather();
 initWhatsNew(firstVisit);
 watchForUpdates();
 initApp();
-initMoved();
+const moved = initMoved();
 
 // The theme is painted, so the mark can draw in its colours.
 const splashDone = playSplash();
 
 // On a first visit the intro follows the splash, and explains the location prompt, so the
-// browser asks once it is closed rather than on top of it.
-const introDone = firstVisit ? splashDone.then(openAbout) : Promise.resolve();
+// browser asks once it is closed rather than on top of it. On the old address the
+// "We've moved" note takes the intro's place, every visit (js/moved.js).
+let introDone = Promise.resolve();
+if (moved) introDone = splashDone.then(openMoved);
+else if (firstVisit) introDone = splashDone.then(openAbout);
 
 // Last: the clock (and the remembered place's weather, if any) has already painted by the
 // time the browser gets to ask, so the prompt never holds the screen hostage. With the
