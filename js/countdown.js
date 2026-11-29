@@ -15,6 +15,12 @@ const STORAGE_KEY = 'clockspian.countdown';
 const AFTERGLOW_MS = 5 * 60 * 1000;
 const ARRIVAL_MS = 60 * 1000;
 
+// An hour after the moment, the countdown forgets it: the name, date and time clear, so
+// tomorrow's countdown starts from a blank form instead of yesterday's leftovers. The
+// switch stays as it was.
+const CLEAR_AFTER_MS = 60 * 60 * 1000;
+const CLEARED = { label: '', date: '', time: '' };
+
 // What happens at zero depends on the mood: polite in Normal, gentle in Zen (js/zen.js),
 // all the way in Insane (js/insane.js).
 const DEFAULTS = { on: false, label: '', date: '', time: '' };
@@ -41,12 +47,24 @@ function save() {
 const state = load();
 const listeners = new Set();
 
+// A countdown left from before the tab was closed, gone an hour or more, clears on load.
+if (isSpent()) {
+  Object.assign(state, CLEARED);
+  save();
+}
+
+// Whether the countdown as it stands was already spent, so only one that runs out in
+// front of the screen clears on a tick. A past date typed in on purpose waits for the
+// next load, rather than vanishing from under the cursor.
+let spent = isSpent();
+
 export function getCountdown() {
   return { ...state };
 }
 
 export function setCountdown(changes) {
   Object.assign(state, changes);
+  spent = isSpent();
   save();
   listeners.forEach((listener) => listener(getCountdown()));
 }
@@ -70,6 +88,11 @@ export function countdownTarget() {
   if (!date) return null;
   const time = /^(\d{2}):(\d{2})/.exec(state.time) || [null, '0', '0'];
   return new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3]), Number(time[1]), Number(time[2]));
+}
+
+function isSpent(now = new Date()) {
+  const target = countdownTarget();
+  return Boolean(target) && now - target >= CLEAR_AFTER_MS;
 }
 
 // 'unset' | 'counting' | 'arrived' (within the afterglow) | 'past'
@@ -129,7 +152,10 @@ export function initCountdown() {
     valueEl.textContent = status === 'arrived' ? 'now' : remaining(countdownTarget(), now);
   }
 
-  onTick(render);
+  onTick((now) => {
+    if (!spent && isSpent(now)) setCountdown(CLEARED);
+    render(now);
+  });
   onCountdownChange(() => render());
   render();
 }

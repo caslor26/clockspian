@@ -47,6 +47,17 @@ What makes it an app, rather than a bookmark:
 
 Offline needs a secure origin, which `localhost` and the Vercel deploy both are.
 
+## Lorén Labs
+
+Clockspian is part of Lorén Labs. The *Part of Lorén Labs* badge (the Lorén Labs design
+system's LabBadge, as in Binder and FieldFriend) sits at the very bottom of the settings
+panel and at the foot of the films page. The mark keeps Lorén Labs' own colours, flipping
+with light and dark, and never takes the theme's; the words are quiet in the theme's dim
+text, like the signature. It always opens outside Clockspian: `target=_blank` in a tab or
+the installed app on a computer, and Safari itself (via `x-safari-https:`) from an
+iPhone or iPad home screen, where `_blank` would open a sheet over the clock
+(`initLabBadge` in `js/app.js`).
+
 ## Settings
 
 Move the mouse and a faint gear appears in the top-right corner; click it for the
@@ -108,7 +119,10 @@ panel. `Esc` or a click anywhere outside closes it. Choices persist in `localSto
   name, a date and an optional time (none means midnight) and shows the time left as a
   quiet line under the date: whole calendar days beyond 48 hours, hours and minutes
   inside them, minutes and seconds in the last hour. At zero it blinks "now" for five minutes,
-  then steps aside. It stores the wall-clock date and time as typed, not the time
+  then steps aside, and an hour after zero the name, date and time clear themselves, so the
+  next countdown starts from a blank form (the switch stays on). A countdown that ran out
+  while the tab was closed clears on the next load; a past date typed in by hand waits for
+  that load too, rather than vanishing mid-edit. It stores the wall-clock date and time as typed, not the time
   remaining, so a closed tab is still right when it reopens. Stored separately, in
   `clockspian.countdown`.
 - **The full show** (a countdown landing in *Insane* mode) — the clock trembles,
