@@ -17,6 +17,17 @@
 // film has the stage; the older notes are still under the version number in settings.
 export const RELEASES = [
   {
+    version: '1.10.0',
+    date: '2026-11-29',
+    notes: [
+      {
+        emoji: '🧹',
+        title: 'Countdowns tidy up after themselves',
+        text: 'An hour after a countdown lands, its name, date and time clear away by themselves. Come back tomorrow and the form is blank, ready for the next one, instead of still holding on to yesterday’s lunch.',
+      },
+    ],
+  },
+  {
     version: '1.9.0',
     date: '2026-11-16',
     film: { src: '/media/clockspian-1.9.mp4', poster: '/media/clockspian-1.9.jpg' },

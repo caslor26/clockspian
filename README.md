@@ -108,7 +108,10 @@ panel. `Esc` or a click anywhere outside closes it. Choices persist in `localSto
   name, a date and an optional time (none means midnight) and shows the time left as a
   quiet line under the date: whole calendar days beyond 48 hours, hours and minutes
   inside them, minutes and seconds in the last hour. At zero it blinks "now" for five minutes,
-  then steps aside. It stores the wall-clock date and time as typed, not the time
+  then steps aside, and an hour after zero the name, date and time clear themselves, so the
+  next countdown starts from a blank form (the switch stays on). A countdown that ran out
+  while the tab was closed clears on the next load; a past date typed in by hand waits for
+  that load too, rather than vanishing mid-edit. It stores the wall-clock date and time as typed, not the time
   remaining, so a closed tab is still right when it reopens. Stored separately, in
   `clockspian.countdown`.
 - **The full show** (a countdown landing in *Insane* mode) — the clock trembles,
