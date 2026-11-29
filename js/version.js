@@ -17,7 +17,7 @@
 // film has the stage; the older notes are still under the version number in settings.
 export const RELEASES = [
   {
-    version: '1.10.0',
+    version: '1.9.1',
     date: '2026-11-29',
     notes: [
       {
