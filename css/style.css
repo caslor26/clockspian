@@ -864,6 +864,44 @@ input[type=range]:disabled{ opacity:0.35; cursor:default; }
   opacity:0.7;
 }
 
+/* The Lorén Labs badge (Lorén Labs design system, LabBadge): the small cut of the Lorén
+   Labs mark on its tile, and the words. The tile flips with light and dark but never takes
+   the theme's colours; the words do, quiet like the signature, up to full on hover. */
+.lab-badge-row{ display:flex; justify-content:center; }
+.lab-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 11px; /* clear space: half the tile */
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.01em;
+  color:var(--fg-dim);
+  text-decoration:none;
+  border-radius:6px;
+  transition:color 0.15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.lab-badge:hover{ color:var(--fg); }
+.lab-badge:focus-visible{ color:var(--fg); outline:1px solid var(--fg-dim); outline-offset:2px; }
+.lab-tile{
+  --ll-tile:#2e2d2a; --ll-flask:#e8e3d8; --ll-liquid:#355e5e;
+  --ll-tile:light-dark(#2e2d2a, #e8e3d8);
+  --ll-flask:light-dark(#e8e3d8, #2e2d2a);
+  --ll-liquid:light-dark(#355e5e, #84aca8);
+  flex:none;
+  display:inline-flex;
+  width:22px; height:22px;
+  border-radius:6px;
+  background:var(--ll-tile);
+  overflow:hidden;
+}
+.lab-tile svg{ display:block; }
+.lab-flask{ fill:var(--ll-flask); }
+.lab-liquid{ fill:var(--ll-liquid); }
+.panel .lab-badge-row{ margin-top:-12px; margin-bottom:-4px; }
+
 @media (max-width:480px){
   .panel{ right:16px; }
 }

@@ -47,6 +47,17 @@ What makes it an app, rather than a bookmark:
 
 Offline needs a secure origin, which `localhost` and the Vercel deploy both are.
 
+## Lorén Labs
+
+Clockspian is part of Lorén Labs. The *Part of Lorén Labs* badge (the Lorén Labs design
+system's LabBadge, as in Binder and FieldFriend) sits at the very bottom of the settings
+panel and at the foot of the films page. The mark keeps Lorén Labs' own colours, flipping
+with light and dark, and never takes the theme's; the words are quiet in the theme's dim
+text, like the signature. It always opens outside Clockspian: `target=_blank` in a tab or
+the installed app on a computer, and Safari itself (via `x-safari-https:`) from an
+iPhone or iPad home screen, where `_blank` would open a sheet over the clock
+(`initLabBadge` in `js/app.js`).
+
 ## Settings
 
 Move the mouse and a faint gear appears in the top-right corner; click it for the

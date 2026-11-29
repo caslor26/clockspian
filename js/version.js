@@ -25,6 +25,12 @@ export const RELEASES = [
         title: 'Countdowns tidy up after themselves',
         text: 'An hour after a countdown lands, its name, date and time clear away by themselves. Come back tomorrow and the form is blank, ready for the next one, instead of still holding on to yesterday’s lunch.',
       },
+      {
+        emoji: '🧪',
+        title: 'Part of Lorén Labs',
+        text: 'Clockspian has a family now. A small badge at the foot of settings and the films page says so, and takes you to the rest of the lab.',
+        link: { href: 'https://lorenlabs.se', text: 'Visit Lorén Labs' },
+      },
     ],
   },
   {
