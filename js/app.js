@@ -110,6 +110,25 @@ function initInstall() {
   });
 }
 
+// --- The Lorén Labs badge ---
+
+// It must never open inside Clockspian. target=_blank sees to that in a tab, and from the
+// installed app on a computer (the site is outside the app's scope, so the system browser
+// takes it). On an iPhone or iPad home screen, though, _blank opens an in-app Safari sheet
+// over the clock, so there it goes through x-safari-https: (iOS 17+), which hands it to
+// Safari itself. As in Binder: no fallback, since iOS freezes the app while Safari is up.
+function initLabBadge() {
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!(ios && standalone())) return;
+  document.querySelectorAll('.lab-badge').forEach((badge) => {
+    badge.addEventListener('click', (event) => {
+      event.preventDefault();
+      location.href = `x-safari-${badge.href}`;
+    });
+  });
+}
+
 export function initApp() {
   registerServiceWorker();
 
@@ -122,4 +141,5 @@ export function initApp() {
   // only repeat it in the Dock and the taskbar.
   if (standalone()) document.title = 'Clockspian';
   initInstall();
+  initLabBadge();
 }

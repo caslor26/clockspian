@@ -17,6 +17,23 @@
 // film has the stage; the older notes are still under the version number in settings.
 export const RELEASES = [
   {
+    version: '1.9.1',
+    date: '2026-11-29',
+    notes: [
+      {
+        emoji: '🧹',
+        title: 'Countdowns tidy up after themselves',
+        text: 'An hour after a countdown lands, its name, date and time clear away by themselves. Come back tomorrow and the form is blank, ready for the next one, instead of still holding on to yesterday’s lunch.',
+      },
+      {
+        emoji: '🧪',
+        title: 'Part of Lorén Labs',
+        text: 'Clockspian has a family now. A small badge at the foot of settings and the films page says so, and takes you to the rest of the lab.',
+        link: { href: 'https://lorenlabs.se', text: 'Visit Lorén Labs' },
+      },
+    ],
+  },
+  {
     version: '1.9.0',
     date: '2026-11-16',
     film: { src: '/media/clockspian-1.9.mp4', poster: '/media/clockspian-1.9.jpg' },
