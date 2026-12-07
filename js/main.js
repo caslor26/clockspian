@@ -14,6 +14,7 @@ import { initFit } from './fit.js';
 import { initZen } from './zen.js';
 import { initWarp } from './warp.js';
 import { initMoved, openMoved } from './moved.js';
+import { initSupport } from './support.js';
 
 const firstVisit = isFirstVisit();
 
@@ -32,6 +33,7 @@ initWhatsNew(firstVisit);
 watchForUpdates();
 initApp();
 const moved = initMoved();
+initSupport();
 
 // The theme is painted, so the mark can draw in its colours.
 const splashDone = playSplash();

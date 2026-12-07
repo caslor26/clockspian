@@ -110,7 +110,7 @@ function initInstall() {
   });
 }
 
-// --- The Lorén Labs badge ---
+// --- The Lorén Labs badge, and the support links ---
 
 // It must never open inside Clockspian. target=_blank sees to that in a tab, and from the
 // installed app on a computer (the site is outside the app's scope, so the system browser
@@ -121,7 +121,7 @@ function initLabBadge() {
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!(ios && standalone())) return;
-  document.querySelectorAll('.lab-badge').forEach((badge) => {
+  document.querySelectorAll('.lab-badge, .support-link').forEach((badge) => {
     badge.addEventListener('click', (event) => {
       event.preventDefault();
       location.href = `x-safari-${badge.href}`;
