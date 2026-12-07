@@ -17,6 +17,18 @@
 // film has the stage; the older notes are still under the version number in settings.
 export const RELEASES = [
   {
+    version: '1.9.3',
+    date: '2026-12-07',
+    notes: [
+      {
+        emoji: '☕',
+        title: 'A way to say thanks',
+        text: 'Clockspian is free and stays that way. If it has earned its spot on your screen, Support Lorén Labs at the bottom of settings is the place to chip in. Entirely optional, and nothing changes either way.',
+        link: { href: 'https://lorenlabs.se/en/support/', text: 'Support Lorén Labs' },
+      },
+    ],
+  },
+  {
     version: '1.9.2',
     date: '2026-11-29',
     notes: [

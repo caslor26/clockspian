@@ -58,6 +58,16 @@ the installed app on a computer, and Safari itself (via `x-safari-https:`) from 
 iPhone or iPad home screen, where `_blank` would open a sheet over the clock
 (`initLabBadge` in `js/app.js`).
 
+### Support
+
+*Support Lorén Labs* sits under *What is this?* in the settings panel and opens Lorén Labs'
+own support page (lorenlabs.se/en/support/, the same page Binder links to), which says what
+it's for and holds Ko-fi's panel. After four hours with the clock in view (a hidden tab
+doesn't count), a small *Enjoying Clockspian?* pill appears beside the gear, once a session
+at most, and only when nothing else is showing. Clicking through puts it away for good;
+closing it rests it for 30 days (`js/support.js`). Both links leave Clockspian the same way
+the badge does.
+
 ## Settings
 
 Move the mouse and a faint gear appears in the top-right corner; click it for the

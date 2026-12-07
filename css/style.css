@@ -802,6 +802,17 @@ input[type=range]:disabled{ opacity:0.35; cursor:default; }
 }
 .install-button svg{ width:14px; height:14px; color:var(--accent); }
 
+/* "Support Lorén Labs": one more quiet line under them, its heart in the accent. */
+.support-field{ align-items:center; text-align:center; }
+.panel-footer ~ .support-field{ margin-top:-12px; }
+.support-button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+}
+.support-button svg{ width:13px; height:13px; color:var(--accent); }
+
 /* "What is this?", answered with the films: the same quiet capitals, with a small play
    mark in the theme's accent so it reads as something to watch, not another setting. */
 .watch-link{
@@ -950,6 +961,34 @@ body.panel-open .news{ opacity:0; pointer-events:none; }
 /* On the old address "We've moved" takes the pill's place (js/moved.js); release news
    can wait for the new one. */
 body.moved #news{ display:none; }
+/* The support note wears the pill, with a link and a small "not now" inside it. */
+.support-note{ padding:0 4px 0 0; cursor:default; }
+.support-note .support-link{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 6px 7px 11px;
+  color:inherit;
+  text-decoration:none;
+  border-radius:999px;
+}
+.support-note .support-link:hover{ color:var(--fg); }
+.support-note .support-link:focus-visible,
+.support-close:focus-visible{ outline:1px solid var(--fg-dim); outline-offset:2px; }
+.support-close{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:22px; height:22px;
+  padding:0;
+  color:var(--fg-dim);
+  background:none;
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+}
+.support-close:hover{ color:var(--fg); }
+.support-note .support-close svg{ width:12px; height:12px; color:currentColor; }
 /* the moved dialog's way out is a link, dressed as the other dialogs' button */
 a.about-close{ display:block; text-align:center; text-decoration:none; box-sizing:border-box; }
 .moved-later{
