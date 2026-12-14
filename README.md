@@ -50,8 +50,8 @@ Offline needs a secure origin, which `localhost` and the Vercel deploy both are.
 ## Lorén Labs
 
 Clockspian is part of Lorén Labs. The *Part of Lorén Labs* badge (the Lorén Labs design
-system's LabBadge, as in Binder and FieldFriend) sits at the very bottom of the settings
-panel and at the foot of the films page. The mark keeps Lorén Labs' own colours, flipping
+system's LabBadge, as in Binder and FieldFriend) sits in the clock's bottom-right corner,
+showing only while the pointer moves, like the gear, and at the foot of the films page. The mark keeps Lorén Labs' own colours, flipping
 with light and dark, and never takes the theme's; the words are quiet in the theme's dim
 text, like the signature. It always opens outside Clockspian: `target=_blank` in a tab or
 the installed app on a computer, and Safari itself (via `x-safari-https:`) from an
