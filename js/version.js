@@ -17,6 +17,17 @@
 // film has the stage; the older notes are still under the version number in settings.
 export const RELEASES = [
   {
+    version: '1.9.4',
+    date: '2026-12-14',
+    notes: [
+      {
+        emoji: '🧪',
+        title: 'The badge finds a corner',
+        text: 'The Part of Lorén Labs badge has moved out of settings and into the bottom-right corner. Like the gear, it only shows while you move the mouse, so the clock has the screen to itself the rest of the time.',
+      },
+    ],
+  },
+  {
     version: '1.9.3',
     date: '2026-12-07',
     notes: [
