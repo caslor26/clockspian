@@ -21,7 +21,7 @@ const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 // and takes a countdown's arrival all the way.
 const MOODS = ['zen', 'normal', 'insane'];
 
-const DEFAULTS = { scale: 1, blink: true, bar: true, date: true, calendar: false, mood: 'normal', weights: {}, theme: 'clockspian', mode: 'system', weather: false };
+const DEFAULTS = { scale: 1, blink: true, bar: true, date: true, calendar: false, mood: 'normal', weights: {}, theme: 'loren-labs', mode: 'system', weather: false };
 
 // Settings saved before themes existed held a typeface, an accent and a Kal Studio
 // switch. Each typeface now lives in exactly one theme, so it alone decides the match.
@@ -44,12 +44,13 @@ function migrate(stored) {
   };
 }
 
-// Theme ids that have since changed. Dusk became the default and took the Clockspian
-// name; the look that was Clockspian is now Sand. A stored 'clockspian' is left alone, so
-// it moves to the new default — almost always it was only ever the default, saved along
-// with some other setting, not a choice.
+// Theme ids that have since changed. 'clockspian' has always been the default's id, last
+// Fjord's (once Dusk), so a stored one follows the default to Lorén Labs — almost always it
+// was only ever the default, saved along with some other setting, not a choice. Fjord is
+// 'fjord' now, so anyone who picks it again stays there.
 const RENAMED_THEMES = {
-  dusk: 'clockspian',
+  clockspian: 'loren-labs',
+  dusk: 'loren-labs',
   // Six themes got personalities of their own; each moves to its successor.
   graphite: 'signal',
   sand: 'moss',
@@ -80,6 +81,11 @@ function load() {
     }
     const loaded = { ...DEFAULTS, ...migrate(stored) };
     loaded.weights = { ...loaded.weights };
+    // Fjord's weight follows it to its new id, ready if it's picked again.
+    if ('clockspian' in loaded.weights) {
+      loaded.weights.fjord ??= loaded.weights.clockspian;
+      delete loaded.weights.clockspian;
+    }
     loaded.theme = RENAMED_THEMES[loaded.theme] || loaded.theme;
     if (!THEMES.some((t) => t.id === loaded.theme)) loaded.theme = DEFAULTS.theme;
     if (!MODES.includes(loaded.mode)) loaded.mode = DEFAULTS.mode;
@@ -163,7 +169,7 @@ function applyFont(font) {
   }
   const root = document.documentElement;
   root.style.setProperty('--font-stack', font.stack);
-  // Only Kal splits display from body; everywhere else the two are the same face.
+  // Lorén Labs and Kal split display from body; everywhere else the two are the same face.
   root.style.setProperty('--font-display', font.display || font.stack);
 }
 

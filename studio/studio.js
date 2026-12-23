@@ -203,7 +203,7 @@ const slug = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'new-theme';
 
 function blankTheme() {
-  const fjord = THEMES[0];
+  const base = THEMES[0];
   return {
     id: 'new-theme',
     label: 'New theme',
@@ -214,7 +214,7 @@ function blankTheme() {
       family: 'Inter',
     },
     weights: { min: 100, max: 900 },
-    palettes: clone(fjord.palettes),
+    palettes: clone(base.palettes),
   };
 }
 

@@ -25,24 +25,24 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Jost:wght@400&family=Rethink+Sans:wght@400..800&display=swap">
 <style>
-/* Fjord, the default theme, in whichever of light and dark the visitor's system asks for.
+/* Lorén Labs, the default theme, in whichever of light and dark the visitor's system asks for.
    Someone who has set Clockspian up in this browser gets their own theme and light or
    dark instead; the script at the bottom writes it over these.
    Standalone on purpose: the clock's stylesheet sizes everything for a full-screen stage. */
 :root{
   color-scheme:light dark;
-  --bg:#eff2f6; --line:#cfd6e0; --fg:#172030; --fg-dim:#626e82;
-  --accent:#4a6890; --accent-2:#8fa3c0;
-  --font-display:'Jost','Helvetica Neue',Arial,sans-serif;
-  --font-stack:'Helvetica Neue',Arial,sans-serif;
-  --display-weight:200;
+  --bg:#f4f1ea; --line:#cfcabd; --fg:#1c1c1a; --fg-dim:#5e5b52;
+  --accent:#355e5e; --accent-2:#8aa5a1;
+  --font-display:'Rethink Sans','Helvetica Neue',Arial,sans-serif;
+  --font-stack:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --display-weight:400;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0e1218; --line:#232b37; --fg:#eef1f5; --fg-dim:#8791a0;
-    --accent:#8aa4c9; --accent-2:#5a6f8a;
+    --bg:#1a1917; --line:#403d37; --fg:#f1ece2; --fg-dim:#a9a396;
+    --accent:#8fc2bf; --accent-2:#527573;
   }
 }
 
@@ -368,7 +368,7 @@ video{
   <ul class="points">
     <li>
       <h3><span aria-hidden="true">🤍</span>Clean on purpose</h3>
-      <p>Big numbers, quiet colours, twelve themes. No account, no ads, no pings.</p>
+      <p>Big numbers, quiet colours, thirteen themes. No account, no ads, no pings.</p>
     </li>
     <li>
       <h3><span aria-hidden="true">🌦️</span>Just enough</h3>
@@ -488,16 +488,18 @@ video{
   // Dressed in the visitor's own Clockspian, if this browser has one: the theme's palette
   // in their light or dark, and its typefaces for the headings and text. The signature
   // stays in Jost, as it does in the clock. A first visit, most often a shared link, has
-  // nothing saved and keeps Fjord and the system's light or dark.
+  // nothing saved and keeps Lorén Labs and the system's light or dark.
   import { THEMES } from '/js/themes.js';
 
   let saved = null;
   try {
     saved = JSON.parse(localStorage.getItem('clockspian.settings'));
   } catch {
-    // No storage, or nothing readable in it: Fjord it is.
+    // No storage, or nothing readable in it: Lorén Labs it is.
   }
-  const theme = saved && THEMES.find((t) => t.id === saved.theme);
+  // A theme that has since moved or gone (js/settings.js sorts out which) shows as the
+  // default, still in their own light or dark.
+  const theme = saved && (THEMES.find((t) => t.id === saved.theme) || THEMES[0]);
   if (theme) {
     const root = document.documentElement;
     const systemDark = matchMedia('(prefers-color-scheme: dark)');
