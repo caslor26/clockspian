@@ -100,7 +100,8 @@ panel. `Esc` or a click anywhere outside closes it. Choices persist in `localSto
 
   | Theme | Typeface | Look |
   |---|---|---|
-  | Fjord *(default)* | Jost | Calm Nordic blue |
+  | Lorén Labs *(default)* | Rethink Sans over Hanken Grotesk | The house look: warm paper or charcoal, Lagoon green |
+  | Fjord | Jost | Calm Nordic blue |
   | Kal | Bricolage Grotesque over DM Sans | Linne/Näver/Dimma/Fjord/Djup |
   | Clåde | Anthropic Serif if installed, else Source Serif 4 | Warm paper, Claude clay |
   | Signal | Archivo, bold | Swiss poster: black, white, one red |
@@ -163,14 +164,15 @@ Settings saved before themes existed are carried over: Kal keeps its light or
 dark palette, and any other setup moves to the theme with its typeface, in dark.
 
 Clockspian used to be the system-sans tan theme, later called Sand (and since replaced by
-Moss); the blue Jost theme, once Dusk, took its name as the default. Anyone who had picked
-Dusk keeps it, and anyone stored on Clockspian moves to the new default. The default has
-since been renamed Fjord, but keeps the `clockspian` id, so nothing moves.
+Moss); the blue Jost theme, once Dusk, took its name as the default, and was later renamed
+Fjord. In 1.10 Lorén Labs became the default: anyone stored on `clockspian` or `dusk` moves
+to it once. Fjord's id is now `fjord`, so anyone who picks it again keeps it, along with the
+weight they had set.
 
 > Every typeface here was measured to confirm it has **tabular figures** — digits of
 > equal width. Without them the clock's width lurches every time a `1` appears. Most
 > editorial serifs (including Georgia and Newsreader) fail this. Re-measure before
-> adding another option. Jost, Archivo, Young Serif, Martian Mono, Bodoni Moda, Space Grotesk
+> adding another option. Rethink Sans, Hanken Grotesk, Jost, Archivo, Young Serif, Martian Mono, Bodoni Moda, Space Grotesk
 > and Baloo 2 pass; Lexend, Urbanist, Raleway, Playfair Display, DM Serif Display,
 > Fredoka, Quicksand, Comfortaa and Oswald were measured and do not.
 >

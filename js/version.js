@@ -17,6 +17,24 @@
 // film has the stage; the older notes are still under the version number in settings.
 export const RELEASES = [
   {
+    version: '1.10.0',
+    date: '2026-12-23',
+    notes: [
+      {
+        group: 'New',
+        emoji: '🧪',
+        title: 'Dressed by the lab',
+        text: 'There’s a Lorén Labs theme now, in the family colours: warm paper by day, charcoal by night, and a deep lagoon green for the details. It’s the new default. If you were on Fjord, you’ve been moved over. Fjord is right next to it in settings if you’d like it back, and this time it stays put.',
+      },
+      {
+        group: 'New',
+        emoji: '🎨',
+        title: 'The logo, repainted',
+        text: 'Same dial, same hands, new coat of paint. The icon in your tab, and on the app if you’ve installed it, now matches the rest of the lab. An installed one can take a while to notice.',
+      },
+    ],
+  },
+  {
     version: '1.9.4',
     date: '2026-12-14',
     notes: [
