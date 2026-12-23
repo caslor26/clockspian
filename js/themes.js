@@ -27,10 +27,49 @@
 // ends for each theme). A `max` keeps the clock on screen at the 150% scale.
 export const THEMES = [
   {
-    // The default. Jost: geometric, Futura-like — the rounder counterpart to Inter's
-    // grotesk — over a cool blue palette. Shown as "Fjord"; once "Dusk", then "Clockspian".
-    // The id stays 'clockspian' so stored settings keep pointing here.
-    id: 'clockspian',
+    // The default: the Lorén Labs house look, as on lorenlabs.se and in Cubespian. Warm
+    // paper and ink, or warm charcoal, with Lagoon for the highlights. Rethink Sans for the
+    // digits and Hanken Grotesk for everything else, as the design system pairs them. Both
+    // measure tabular, though neither has a 'tnum' feature: equal widths are their default.
+    // The colours are the design system's tokens, bar two: --line runs a step stronger than
+    // the house rule, which would vanish as a slider track on the settings panel, and
+    // --accent-2 is Lagoon let down towards the page.
+    id: 'loren-labs',
+    label: 'Lorén Labs',
+    font: {
+      stack: `'Hanken Grotesk','Helvetica Neue',Arial,sans-serif`,
+      display: `'Rethink Sans','Helvetica Neue',Arial,sans-serif`,
+      url: 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Rethink+Sans:wght@400..800&display=swap',
+      family: 'Rethink+Sans',
+    },
+    weights: { min: 400, max: 800 },
+    // Rethink Sans's lightest cut is 400.
+    timeWeight: '400',
+    palettes: {
+      dark: {
+        '--bg': '#1a1917',       // Paper, dark
+        '--line': '#403d37',
+        '--fg': '#f1ece2',       // Ink, dark
+        '--fg-dim': '#a9a396',   // Ink muted, dark
+        '--accent': '#8fc2bf',   // Lagoon, dark
+        '--accent-2': '#527573',
+      },
+      light: {
+        '--bg': '#f4f1ea',       // Paper
+        '--line': '#cfcabd',
+        '--fg': '#1c1c1a',       // Ink
+        '--fg-dim': '#5e5b52',   // Ink muted
+        '--accent': '#355e5e',   // Lagoon
+        '--accent-2': '#8aa5a1',
+      },
+    },
+  },
+  {
+    // The default until 1.10. Jost: geometric, Futura-like — the rounder counterpart to
+    // Inter's grotesk — over a cool blue palette. Once "Dusk", then "Clockspian". It gave up
+    // the 'clockspian' id along with the default: a stored 'clockspian' now means Lorén Labs
+    // (see RENAMED_THEMES in js/settings.js), and 'fjord' someone who picked it since.
+    id: 'fjord',
     label: 'Fjord',
     font: {
       stack: `'Jost','Helvetica Neue',Arial,sans-serif`,

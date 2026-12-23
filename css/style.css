@@ -1,21 +1,21 @@
 :root{
-  /* Clockspian light, the default — js/settings.js overwrites all of these, so they only
+  /* Lorén Labs light, the default — js/settings.js overwrites all of these, so they only
      cover the frame before it runs */
-  --bg:#eff2f6;
-  --line:#cfd6e0;
-  --fg:#172030;
-  --fg-dim:#626e82;
-  --accent:#4a6890;
-  --accent-2:#8fa3c0;
+  --bg:#f4f1ea;
+  --line:#cfcabd;
+  --fg:#1c1c1a;
+  --fg-dim:#5e5b52;
+  --accent:#355e5e;
+  --accent-2:#8aa5a1;
   --ui-scale:1;
   /* js/fit.js takes this below 1 on a window too short (or narrow) for the clock */
   --fit:1;
   /* everything sized below runs through this; the slider's 100% is 1.4× the original design */
   --size:calc(var(--ui-scale) * 1.4 * var(--fit));
-  --font-stack:'Jost','Helvetica Neue',Arial,sans-serif;
-  /* only the Kal theme splits these off from the body face / base weight */
-  --font-display:'Jost','Helvetica Neue',Arial,sans-serif;
-  --time-weight:200;
+  --font-stack:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  /* only the Lorén Labs and Kal themes split these off from the body face / base weight */
+  --font-display:'Rethink Sans','Helvetica Neue',Arial,sans-serif;
+  --time-weight:400;
   /* Ember's narrow face sets its clock larger and Terminal's wide one smaller and
      condensed, so every theme's clock spans about the same width */
   --time-scale:1;
